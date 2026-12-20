@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختصارات الرد السريع للزبائن | Yonko & Nova Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(14, 165, 233, 0.12) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Smooth view transition animation */
+    .view-section {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 antialiased selection:bg-blue-500/40 selection:text-white">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <!-- Back Button (shown only on sub-pages) -->
+        <button
+          id="back-btn"
+          onclick="goBack()"
+          class="hidden items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-800/80 px-3.5 py-2 text-sm font-semibold text-slate-200 transition-all hover:border-blue-500/60 hover:bg-slate-700 hover:text-white active:scale-95"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+          <span>رجوع</span>
+        </button>
+
+        <!-- Brand Title -->
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-sky-600 text-lg shadow-lg shadow-blue-500/25">
+            💙
+          </div>
+          <div>
+            <h1 id="header-title" class="text-base font-extrabold tracking-tight text-white sm:text-lg">
+              اختصارات الرد السريع
+            </h1>
+            <p id="header-subtitle" class="text-[11px] font-medium text-blue-300/80">
+              Yonko Store • Nova Store
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right badge indicator -->
+      <span id="store-badge" class="hidden rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-bold text-blue-300 sm:inline-flex">
+        لوحة الدعم
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+
+    <!-- ==================== 1. MAIN SCREEN ==================== -->
+    <section id="view-main" class="view-section">
+      <div class="mb-8 text-center">
+        <div class="mx-auto mb-3 inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold text-blue-300">
+          <span>⚡</span>
+          <span>نسخ فوري بنقرة واحدة</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-white sm:text-3xl">
+          اختصارات الرد السريع للزبائن
+        </h2>
+        <p class="mt-2 text-sm text-slate-400 sm:text-base">
+          اختر نوع الزبون للوصول إلى الرسائل الجاهزة والمخصصة
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <!-- Arabic Customer Card -->
+        <button
+          onclick="navigateTo('arabic')"
+          class="group relative overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/75 p-7 text-right shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/70 hover:bg-slate-800/85 hover:shadow-blue-500/15 active:scale-[0.98]"
+        >
+          <div class="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-blue-500/10 blur-2xl transition-all group-hover:bg-blue-500/20"></div>
+          <div class="relative flex flex-col gap-4">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500/20 to-sky-500/10 text-3xl ring-1 ring-blue-500/30 transition-transform duration-300 group-hover:scale-110">
+              🇸🇦
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-white transition-colors group-hover:text-blue-300 sm:text-2xl">
+                زبون عربي
+              </h3>
+              <p class="mt-1 text-sm font-medium text-slate-400">
+                Nova Store • الترحيب، الاستفسارات، وطرق الدفع
+              </p>
+            </div>
+            <div class="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-blue-400">
+              <span>فتح القائمة</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </div>
+          </div>
+        </button>
+
+        <!-- Foreign Customer Card -->
+        <button
+          onclick="navigateTo('foreign')"
+          class="group relative overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/75 p-7 text-right shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/70 hover:bg-slate-800/85 hover:shadow-sky-500/15 active:scale-[0.98]"
+        >
+          <div class="absolute -left-10 -top-10 h-32 w-32 rounded-full bg-sky-500/10 blur-2xl transition-all group-hover:bg-sky-500/20"></div>
+          <div class="relative flex flex-col gap-4">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/10 text-3xl ring-1 ring-sky-400/30 transition-transform duration-300 group-hover:scale-110">
+              🌍
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-white transition-colors group-hover:text-sky-300 sm:text-2xl">
+                زبون أجنبي
+              </h3>
+              <p class="mt-1 text-sm font-medium text-slate-400">
+                Yonko Store • رسائل الترحيب، التسليم، والتقييم
+              </p>
+            </div>
+            <div class="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-sky-400">
+              <span>فتح القائمة</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FOREIGN CUSTOMER PAGE (Yonko Store) ==================== -->
+    <section id="view-foreign" class="view-section hidden space-y-6">
+      <!-- Shortcut 1: Welcome -->
+      <article class="rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">1</span>
+            <span>رسالة الترحيب</span>
+          </h3>
+          <span class="rounded-md bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-400">Yonko Store</span>
+        </div>
+        <div
+          id="msg-foreign-welcome"
+          dir="ltr"
+          class="whitespace-pre-wrap rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-left font-sans text-sm leading-relaxed text-slate-200 sm:text-base"
+        >👋 Welcome to Yonko Store! 💙 Thanks for choosing us. I'm Yonko, and I'll be handling your order. 📦</div>
+        <button
+          onclick="copyMessage('msg-foreign-welcome', this)"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] sm:w-auto sm:min-w-[160px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="btn-label">نسخ</span>
+        </button>
+      </article>
+
+      <!-- Delivery Username Selector -->
+      <div class="rounded-2xl border border-blue-500/30 bg-slate-900/90 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <label class="flex items-center gap-2 text-base font-bold text-blue-300">
+            <span>👤</span>
+            <span>اختر يوزر التوصيل:</span>
+          </label>
+          <span class="text-xs text-slate-400">اليوزر المختار يحدّث رسالة "تنفيذ الطلب" تلقائياً</span>
+        </div>
+
+        <!-- Chips Container -->
+        <div id="username-chips" class="mb-4 flex flex-wrap gap-2"></div>
+
+        <!-- Add New Username Controls -->
+        <div class="flex flex-col gap-2.5 sm:flex-row">
+          <input
+            id="new-username-input"
+            type="text"
+            dir="ltr"
+            placeholder="أدخل يوزر جديد (مثال: YonkoAlt99)"
+            onkeydown="if(event.key === 'Enter') addUsername()"
+            class="flex-1 rounded-xl border border-slate-700 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          />
+          <button
+            onclick="addUsername()"
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-blue-500/50 bg-blue-500/15 px-5 py-2.5 text-sm font-bold text-blue-200 transition-all hover:bg-blue-500/25 hover:text-white active:scale-95"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>أضف يوزر جديد</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Shortcut 2: Order Execution -->
+      <article class="rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">2</span>
+            <span>تنفيذ الطلب</span>
+          </h3>
+          <span id="active-username-pill" dir="ltr" class="rounded-md border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-xs font-bold text-blue-300">
+            NYm19z
+          </span>
+        </div>
+        <div
+          id="msg-foreign-execution"
+          dir="ltr"
+          class="whitespace-pre-wrap rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-left font-sans text-sm leading-relaxed text-slate-200 sm:text-base"
+        ></div>
+        <button
+          onclick="copyMessage('msg-foreign-execution', this)"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] sm:w-auto sm:min-w-[160px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="btn-label">نسخ</span>
+        </button>
+      </article>
+
+      <!-- Shortcut 3: Delivered -->
+      <article class="rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">3</span>
+            <span>تم التسليم</span>
+          </h3>
+          <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">تأكيد + تقييم</span>
+        </div>
+        <div
+          id="msg-foreign-delivered"
+          dir="ltr"
+          class="whitespace-pre-wrap rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-left font-sans text-sm leading-relaxed text-slate-200 sm:text-base"
+        >✅ Your order has been successfully delivered! Thank you for choosing Yonko Store! 💙Please confirm your order on Eldorado and leave a positive review if you're satisfied. ⭐ It really helps us! 🛒 Check out our store for more great deals. Have a great day! 😊</div>
+        <button
+          onclick="copyMessage('msg-foreign-delivered', this)"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] sm:w-auto sm:min-w-[160px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="btn-label">نسخ</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- ==================== 3. ARABIC CUSTOMER PAGE (Nova Store) ==================== -->
+    <section id="view-arabic" class="view-section hidden space-y-6">
+      <!-- Greeting Toggle Switch -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/75 p-4">
+        <span class="text-sm font-bold text-slate-200">نوع رسالة الترحيب:</span>
+        <div class="grid w-full grid-cols-2 gap-1.5 rounded-xl bg-slate-950/90 p-1.5 sm:w-auto">
+          <button
+            id="toggle-with-salam"
+            onclick="setSalamMode(true)"
+            class="rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-md transition-all sm:text-sm"
+          >
+            مع تحية السلام
+          </button>
+          <button
+            id="toggle-without-salam"
+            onclick="setSalamMode(false)"
+            class="rounded-lg px-4 py-2 text-xs font-bold text-slate-400 transition-all hover:text-white sm:text-sm"
+          >
+            بدون تحية السلام
+          </button>
+        </div>
+      </div>
+
+      <!-- Shortcut 1: Welcome (Arabic) -->
+      <article class="rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">1</span>
+            <span>ترحيب</span>
+          </h3>
+          <span class="rounded-md bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-400">Nova Store</span>
+        </div>
+        <div
+          id="msg-arabic-welcome"
+          class="whitespace-pre-wrap rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-right text-sm leading-relaxed text-slate-200 sm:text-base"
+        ></div>
+        <button
+          onclick="copyMessage('msg-arabic-welcome', this)"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] sm:w-auto sm:min-w-[160px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="btn-label">نسخ</span>
+        </button>
+      </article>
+
+      <!-- Sub-page Navigation Cards -->
+      <div class="pt-1">
+        <h4 class="mb-3 text-sm font-bold text-slate-400">الانتقال حسب اختيار الزبون:</h4>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <!-- Question Card -->
+          <button
+            onclick="navigateTo('arabic-question')"
+            class="group flex items-center justify-between rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 text-right shadow-lg transition-all hover:-translate-y-0.5 hover:border-blue-500/70 hover:bg-slate-800/85 active:scale-[0.98]"
+          >
+            <div class="flex items-center gap-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-2xl ring-1 ring-blue-500/30">
+                ❓
+              </div>
+              <div>
+                <div class="text-lg font-extrabold text-white group-hover:text-blue-300">سؤال / استفسار</div>
+                <div class="text-xs text-slate-400">الرد على استفسارات الزبائن</div>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 transition-all group-hover:-translate-x-1 group-hover:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <!-- Purchase Card -->
+          <button
+            onclick="navigateTo('arabic-purchase')"
+            class="group flex items-center justify-between rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 text-right shadow-lg transition-all hover:-translate-y-0.5 hover:border-sky-400/70 hover:bg-slate-800/85 active:scale-[0.98]"
+          >
+            <div class="flex items-center gap-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/15 text-2xl ring-1 ring-sky-400/30">
+                🛒
+              </div>
+              <div>
+                <div class="text-lg font-extrabold text-white group-hover:text-sky-300">طلب شراء</div>
+                <div class="text-xs text-slate-400">السلة، فودافون كاش، فيزا / آبل باي</div>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-500 transition-all group-hover:-translate-x-1 group-hover:text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ARABIC QUESTION SUB-PAGE ==================== -->
+    <section id="view-arabic-question" class="view-section hidden space-y-6">
+      <article class="rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">💬</span>
+            <span>رد على استفسار</span>
+          </h3>
+          <span class="rounded-md bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-400">Nova Store</span>
+        </div>
+        <div
+          id="msg-arabic-question"
+          class="whitespace-pre-wrap rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-right text-sm leading-relaxed text-slate-200 sm:text-base"
+        >💙 يسعدنا تواصلك مع Nova Store!
+
+تفضل، أخبرنا ما هو سؤالك أو استفسارك، وسنكون سعداء بالاستماع إليك ومساعدتك. سواء كنت ترغب في معرفة المزيد عن منتجاتنا، أو الاستفسار عن الأسعار وطرق الدفع والشراء، أو لديك أي طلب آخر، فلا تتردد في التواصل معنا.
+
+📩 أرسل استفسارك، وسنحرص على الرد عليك في أقرب وقت ممكن وبكل اهتمام. 🌟</div>
+        <button
+          onclick="copyMessage('msg-arabic-question', this)"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] sm:w-auto sm:min-w-[160px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="btn-label">نسخ</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- ==================== 5. ARABIC PURCHASE SUB-PAGE ==================== -->
+    <section id="view-arabic-purchase" class="view-section hidden space-y-6">
+      <!-- Shortcut 1: Cart -->
+      <article class="rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">1</span>
+            <span>السلة</span>
+          </h3>
+          <span class="rounded-md bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-400">خطوات الشراء</span>
+        </div>
+        <div
+          id="msg-arabic-cart"
+          class="whitespace-pre-wrap rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-right text-sm leading-relaxed text-slate-200 sm:text-base"
+        >🛒 لإتمام عملية الشراء من Nova Store، يرجى اتباع الخطوات التالية:
+
+1️⃣ تحديد المنتجات: أرسل صورة لسلة مشترياتك أو المنتجات التي ترغب بشرائها.
+
+2️⃣ اختيار طريقة الدفع:
+
+- 💳 فيزا / ماستركارد
+- 🍎 آبل باي / جوجل باي
+- ₿ العملات الرقمية (خصم 5%)
+- 💰 فودافون كاش (مصر)
+- 🏦 تحويل مصرفي (ليبيا)
+- 📱 رصيد ليبيانا / المدار (ليبيا)
+
+3️⃣ إتمام الدفع: سنرسل إليك رابط الدفع أو بيانات التحويل المناسبة حسب اختيارك.
+
+💙 شكرًا لثقتك بـ Nova Store، ونسعد بخدمتك دائمًا!</div>
+        <button
+          onclick="copyMessage('msg-arabic-cart', this)"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] sm:w-auto sm:min-w-[160px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="btn-label">نسخ</span>
+        </button>
+      </article>
+
+      <!-- Shortcut 2: Vodafone Cash -->
+      <article class="rounded-2xl border border-slate-700/80 bg-slate-900/75 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">2</span>
+            <span>فودافون كاش</span>
+          </h3>
+          <span class="rounded-md bg-red-500/15 px-2.5 py-1 text-[11px] font-semibold text-red-300">مصر 🇪🇬</span>
+        </div>
+        <div
+          id="msg-arabic-vodafone"
+          class="whitespace-pre-wrap rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-right text-sm leading-relaxed text-slate-200 sm:text-base"
+        >💰 طريقة الدفع: فودافون كاش
+
+يرجى تحويل المبلغ المتفق عليه إلى رقم المحفظة التالي:
+
+📱 رقم المحفظة: 01011780068
+
+اسم صاحب المحفظة : هيثم
+
+بعد إتمام عملية التحويل، يرجى إرسال ما يلي:
+
+1️⃣ صورة (لقطة شاشة) تؤكد نجاح عملية الدفع.
+2️⃣ رقم الهاتف الذي تم التحويل منه.
+
+بمجرد التحقق من استلام المبلغ وتأكيد الدفع، سنباشر بتنفيذ طلبك مباشرةً.
+
+شكراً لاختيارك متجر نوفا، ونتمنى لك تجربة تسوّق ممتعة! ❤️</div>
+        <button
+          onclick="copyMessage('msg-arabic-vodafone', this)"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] sm:w-auto sm:min-w-[160px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="btn-label">نسخ</span>
+        </button>
+      </article>
+
+      <!-- Shortcut 3: Visa / Apple Pay with Live Link Input -->
+      <article class="rounded-2xl border border-blue-500/35 bg-slate-900/80 p-5 shadow-lg sm:p-6">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-2 text-lg font-bold text-white">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-extrabold text-blue-300">3</span>
+            <span>فيزا / آبل باي</span>
+          </h3>
+          <span class="rounded-md bg-blue-500/15 px-2.5 py-1 text-[11px] font-semibold text-blue-300">رابط ديناميكي</span>
+        </div>
+
+        <div
+          id="msg-arabic-visa"
+          class="whitespace-pre-wrap rounded-xl border border-slate-700/60 bg-slate-950/70 p-4 text-right text-sm leading-relaxed text-slate-200 sm:text-base"
+        ></div>
+
+        <!-- Payment Link Input Field -->
+        <div class="mt-4 rounded-xl border border-slate-700/80 bg-slate-950/60 p-3.5">
+          <div class="mb-2 flex items-center justify-between">
+            <label for="payment-link-input" class="text-xs font-bold text-blue-300 sm:text-sm">
+              🔗 رابط الدفع:
+            </label>
+            <button
+              onclick="clearPaymentLink()"
+              class="text-xs font-semibold text-slate-400 transition-colors hover:text-rose-400"
+            >
+              مسح الرابط
+            </button>
+          </div>
+          <input
+            id="payment-link-input"
+            type="url"
+            dir="ltr"
+            oninput="updateVisaMessage()"
+            placeholder="الصق رابط الدفع هنا..."
+            class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/25"
+          />
+        </div>
+
+        <button
+          onclick="copyMessage('msg-arabic-visa', this)"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-blue-600 to-sky-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-sky-500 active:scale-[0.98] sm:w-auto sm:min-w-[160px]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span class="btn-label">نسخ</span>
+        </button>
+      </article>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 translate-y-4 items-center gap-2 rounded-2xl border border-emerald-500/40 bg-slate-900/95 px-5 py-3 text-sm font-bold text-emerald-300 opacity-0 shadow-2xl shadow-black/50 backdrop-blur-md transition-all duration-300"
+  >
+    <span id="toast-text">تم النسخ ✅</span>
+  </div>
+
+  <script>
+    // ==================== STATE & CONSTANTS ====================
+    const DEFAULT_USERNAME = 'NYm19z';
+    const STORAGE_KEY_USERNAMES = 'yonko_delivery_usernames_v1';
+
+    let currentView = 'main';
+    let withSalam = true;
+    let selectedUsername = DEFAULT_USERNAME;
+    let usernames = [DEFAULT_USERNAME];
+    let toastTimer = null;
+
+    // Exact Arabic Welcome Messages
+    const ARABIC_WELCOME_WITH_SALAM = `وعليكم السلام ورحمة الله وبركاته 🌟
+
+أهلًا وسهلًا بك في Nova Store! 💙
+نسعد بتواصلك معنا، ونتشرف بخدمتك. فريقنا جاهز لمساعدتك والإجابة عن جميع استفساراتك.
+
+تفضل، كيف يمكننا مساعدتك اليوم؟ 🛍️
+1️⃣ طلب شراء منتجات
+2️⃣سؤال / استفسار
+3️⃣ اخرى
+
+يرجى الاختيار من بين هذه الخيارات واخبارانا بالتفاصيل!  سيرد فريق الدعم عليك بأقرب وقت`;
+
+    const ARABIC_WELCOME_WITHOUT_SALAM = `أهلًا وسهلًا بك في Nova Store! 💙
+نسعد بتواصلك معنا، ونتشرف بخدمتك. فريقنا جاهز لمساعدتك والإجابة عن جميع استفساراتك
+
+تفضل، كيف يمكننا مساعدتك اليوم؟ 🛍️
+1️⃣ طلب شراء منتجات
+2️⃣سؤال / استفسار
+3️⃣ اخرى
+
+يرجى الاختيار من بين هذه الخيارات واخبارانا بالتفاصيل!  سيرد فريق الدعم عليك بأقرب وقت`;
+
+    // View metadata for header and back navigation
+    const VIEW_META = {
+      main: {
+        title: 'اختصارات الرد السريع',
+        subtitle: 'Yonko Store • Nova Store',
+        parent: null,
+        badge: '',
+      },
+      foreign: {
+        title: 'زبون أجنبي',
+        subtitle: 'Yonko Store 🌍',
+        parent: 'main',
+        badge: 'Yonko Store',
+      },
+      arabic: {
+        title: 'زبون عربي',
+        subtitle: 'Nova Store 🇸🇦',
+        parent: 'main',
+        badge: 'Nova Store',
+      },
+      'arabic-question': {
+        title: 'سؤال / استفسار',
+        subtitle: 'Nova Store • الرد على الاستفسارات',
+        parent: 'arabic',
+        badge: 'Nova Store',
+      },
+      'arabic-purchase': {
+        title: 'طلب شراء',
+        subtitle: 'Nova Store • السلة والدفع',
+        parent: 'arabic',
+        badge: 'Nova Store',
+      },
+    };
+
+    // ==================== LOCAL STORAGE ====================
+    function loadUsernames() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_USERNAMES);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            // Ensure default username is always present first
+            usernames = [DEFAULT_USERNAME, ...parsed.filter((u) => u !== DEFAULT_USERNAME && typeof u === 'string' && u.trim() !== '')];
+          }
+        }
+      } catch (e) {
+        console.warn('Could not load usernames from localStorage:', e);
+        usernames = [DEFAULT_USERNAME];
+      }
+    }
+
+    function saveUsernames() {
+      try {
+        localStorage.setItem(STORAGE_KEY_USERNAMES, JSON.stringify(usernames));
+      } catch (e) {
+        console.warn('Could not save usernames to localStorage:', e);
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigateTo(viewName) {
+      currentView = viewName;
+
+      // Hide all sections
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+
+      // Show target section with animation re-trigger
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.style.animation = 'none';
+        void target.offsetWidth; // trigger reflow
+        target.style.animation = '';
+      }
+
+      // Update header & back button
+      const meta = VIEW_META[viewName] || VIEW_META.main;
+      document.getElementById('header-title').textContent = meta.title;
+      document.getElementById('header-subtitle').textContent = meta.subtitle;
+
+      const backBtn = document.getElementById('back-btn');
+      if (meta.parent) {
+        backBtn.classList.remove('hidden');
+        backBtn.classList.add('inline-flex');
+      } else {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('inline-flex');
+      }
+
+      const badge = document.getElementById('store-badge');
+      if (meta.badge) {
+        badge.textContent = meta.badge;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBack() {
+      const parent = VIEW_META[currentView]?.parent || 'main';
+      navigateTo(parent);
+    }
+
+    // ==================== FOREIGN PAGE: USERNAMES ====================
+    function renderUsernames() {
+      const container = document.getElementById('username-chips');
+      container.innerHTML = '';
+
+      usernames.forEach((user) => {
+        const isSelected = user === selectedUsername;
+        const isDefault = user === DEFAULT_USERNAME;
+
+        const chipWrapper = document.createElement('div');
+        chipWrapper.className = `inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-bold transition-all cursor-pointer ${
+          isSelected
+            ? 'border-blue-400 bg-blue-600 text-white shadow-md shadow-blue-600/30'
+            : 'border-slate-700 bg-slate-800/80 text-slate-300 hover:border-blue-500/50 hover:text-white'
+        }`;
+        chipWrapper.setAttribute('dir', 'ltr');
+
+        const labelBtn = document.createElement('button');
+        labelBtn.type = 'button';
+        labelBtn.textContent = user;
+        labelBtn.className = 'focus:outline-none';
+        labelBtn.onclick = () => selectUsername(user);
+        chipWrapper.appendChild(labelBtn);
+
+        // Allow deleting custom usernames only
+        if (!isDefault) {
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.title = 'حذف اليوزر';
+          deleteBtn.innerHTML = '×';
+          deleteBtn.className = `ml-1 flex h-5 w-5 items-center justify-center rounded-full text-sm leading-none transition-colors ${
+            isSelected
+              ? 'text-blue-100 hover:bg-blue-700 hover:text-white'
+              : 'text-slate-400 hover:bg-rose-500/20 hover:text-rose-300'
+          }`;
+          deleteBtn.onclick = (e) => {
+            e.stopPropagation();
+            deleteUsername(user);
+          };
+          chipWrapper.appendChild(deleteBtn);
+        }
+
+        container.appendChild(chipWrapper);
+      });
+
+      updateForeignExecutionMessage();
+    }
+
+    function selectUsername(user) {
+      selectedUsername = user;
+      renderUsernames();
+    }
+
+    function addUsername() {
+      const input = document.getElementById('new-username-input');
+      const rawValue = input.value.trim();
+
+      if (!rawValue) {
+        showToast('اكتب اليوزر أولاً ⚠️', true);
+        return;
+      }
+
+      if (usernames.includes(rawValue)) {
+        selectUsername(rawValue);
+        input.value = '';
+        showToast('اليوزر موجود بالفعل وتم اختياره ✅');
+        return;
+      }
+
+      usernames.push(rawValue);
+      selectedUsername = rawValue;
+      saveUsernames();
+      input.value = '';
+      renderUsernames();
+      showToast('تمت إضافة اليوزر ✅');
+    }
+
+    function deleteUsername(user) {
+      if (user === DEFAULT_USERNAME) return;
+      usernames = usernames.filter((u) => u !== user);
+      if (selectedUsername === user) {
+        selectedUsername = DEFAULT_USERNAME;
+      }
+      saveUsernames();
+      renderUsernames();
+      showToast('تم حذف اليوزر');
+    }
+
+    function updateForeignExecutionMessage() {
+      const msgEl = document.getElementById('msg-foreign-execution');
+      const pillEl = document.getElementById('active-username-pill');
+
+      pillEl.textContent = selectedUsername;
+      msgEl.textContent = `📩 I've sent you a friend request (Username: ${selectedUsername}). I'm currently in Blox Fruits at the Second Sea Café. Please accept my request, find me in your friends list, and press Join. I'll be waiting for you at a trade table! ☕🤝`;
+    }
+
+    // ==================== ARABIC PAGE: GREETING TOGGLE ====================
+    function setSalamMode(enabled) {
+      withSalam = enabled;
+      const withBtn = document.getElementById('toggle-with-salam');
+      const withoutBtn = document.getElementById('toggle-without-salam');
+      const activeClasses = ['bg-blue-600', 'text-white', 'shadow-md'];
+      const inactiveClasses = ['text-slate-400', 'hover:text-white'];
+
+      if (enabled) {
+        withBtn.classList.add(...activeClasses);
+        withBtn.classList.remove(...inactiveClasses);
+        withoutBtn.classList.remove(...activeClasses);
+        withoutBtn.classList.add(...inactiveClasses);
+      } else {
+        withoutBtn.classList.add(...activeClasses);
+        withoutBtn.classList.remove(...inactiveClasses);
+        withBtn.classList.remove(...activeClasses);
+        withBtn.classList.add(...inactiveClasses);
+      }
+
+      document.getElementById('msg-arabic-welcome').textContent = enabled
+        ? ARABIC_WELCOME_WITH_SALAM
+        : ARABIC_WELCOME_WITHOUT_SALAM;
+    }
+
+    // ==================== ARABIC PURCHASE: LIVE PAYMENT LINK ====================
+    function updateVisaMessage() {
+      const input = document.getElementById('payment-link-input');
+      const link = input.value.trim() || '[ضع الرابط هنا]';
+      const el = document.getElementById('msg-arabic-visa');
+
+      el.textContent = `💳 طريقة الدفع عبر البطاقة البنكية أو آبل باي
+
+سنرسل إليك رابط دفع خاصًا بطلبك، يرجى اتباع الخطوات التالية لإتمام عملية الدفع:
+
+1️⃣ افتح رابط الدفع المرفق أدناه.
+
+2️⃣ اضغط على Buy Now.
+
+3️⃣ سجّل الدخول باستخدام حساب جوجل أو آبل أو أي طريقة تسجيل دخول متاحة تناسبك.
+
+4️⃣ بعد تسجيل الدخول، اختر وسيلة الدفع المناسبة لك، سواء البطاقة البنكية (فيزا / ماستركارد) أو آبل باي، ثم أكمل عملية الدفع.
+
+🔗 رابط الدفع: ${link}
+
+💙 شكرًا لاختيارك Nova Store!`;
+    }
+
+    function clearPaymentLink() {
+      document.getElementById('payment-link-input').value = '';
+      updateVisaMessage();
+    }
+
+    // ==================== CLIPBOARD COPY & TOAST ====================
+    function copyMessage(elementId, buttonEl) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.textContent;
+
+      // Robust copy using execCommand for iframe compatibility + Clipboard API fallback
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(textarea);
+
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+
+      // Visual button feedback
+      const labelSpan = buttonEl.querySelector('.btn-label');
+      const originalText = labelSpan ? labelSpan.textContent : 'نسخ';
+      if (labelSpan) labelSpan.textContent = 'تم النسخ ✅';
+
+      buttonEl.classList.remove('from-blue-600', 'to-sky-600', 'hover:from-blue-500', 'hover:to-sky-500');
+      buttonEl.classList.add('from-emerald-600', 'to-teal-600');
+
+      setTimeout(() => {
+        if (labelSpan) labelSpan.textContent = originalText;
+        buttonEl.classList.remove('from-emerald-600', 'to-teal-600');
+        buttonEl.classList.add('from-blue-600', 'to-sky-600', 'hover:from-blue-500', 'hover:to-sky-500');
+      }, 1500);
+
+      showToast('تم النسخ ✅');
+    }
+
+    function showToast(message, isWarning = false) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+
+      if (isWarning) {
+        toast.classList.remove('border-emerald-500/40', 'text-emerald-300');
+        toast.classList.add('border-amber-500/40', 'text-amber-300');
+      } else {
+        toast.classList.remove('border-amber-500/40', 'text-amber-300');
+        toast.classList.add('border-emerald-500/40', 'text-emerald-300');
+      }
+
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUsernames();
+      renderUsernames();
+      setSalamMode(true);
+      updateVisaMessage();
+    });
+  </script>
+</body>
+</html>
